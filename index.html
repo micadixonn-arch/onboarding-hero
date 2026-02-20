@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Superpowers!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(106deg, #faf5ff 0%, #fdf2f8 50%, #eff6ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .header-content {
+      max-width: 375px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+
+    .brand-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      background: linear-gradient(to right, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .step-indicator {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .progress-segment {
+      flex: 1;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e5e7eb;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-segment.active {
+      background: linear-gradient(to right, #8b5cf6, #ec4899);
+    }
+
+    .progress-segment.active::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { left: 100%; }
+    }
+
+    /* Main Content */
+    .container {
+      padding: 106px 16px 96px;
+      max-width: 375px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .app-icon-wrapper {
+      animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s both;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2) rotate(15deg);
+      }
+      100% {
+        transform: scale(1) rotate(12deg);
+        opacity: 1;
+      }
+    }
+
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      transform: rotate(12deg);
+    }
+
+    .app-icon svg {
+      width: 27px;
+      height: 24px;
+      fill: white;
+      transform: rotate(-12deg);
+    }
+
+    .title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.25;
+      color: #111827;
+      text-align: center;
+      animation: fadeInUp 0.6s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #4b5563;
+      text-align: center;
+      padding: 2px 0 10px;
+      animation: fadeInUp 0.6s ease-out 0.5s both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(251, 191, 36, 0.2);
+      border-radius: 9999px;
+      animation: fadeInUp 0.6s ease-out 0.6s both;
+      transition: all 0.3s ease;
+    }
+
+    .badge.complete {
+      background: rgba(34, 197, 94, 0.2);
+    }
+
+    .badge svg {
+      width: 18px;
+      height: 16px;
+    }
+
+    .badge span {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* Skill Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      position: relative;
+      border: 4px solid transparent;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 0.6s ease-out both;
+      overflow: hidden;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.7s; }
+    .card:nth-child(2) { animation-delay: 0.8s; }
+    .card:nth-child(3) { animation-delay: 0.9s; }
+    .card:nth-child(4) { animation-delay: 1.0s; }
+    .card:nth-child(5) { animation-delay: 1.1s; }
+
+    .card:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    .card.selected {
+      border-color: var(--card-color);
+    }
+
+    .card.selected::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card-color);
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .card-content {
+      display: flex;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .card.selected .card-icon {
+      animation: iconPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes iconPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2) rotate(-10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .card-text h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #111827;
+      line-height: 1.55;
+      margin-bottom: 2px;
+    }
+
+    .card-text p {
+      font-size: 14px;
+      line-height: 1.625;
+      color: #4b5563;
+    }
+
+    /* Checkmark */
+    .checkmark {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0);
+      transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .card.selected .checkmark {
+      transform: scale(1);
+    }
+
+    .checkmark svg {
+      width: 14px;
+      height: 14px;
+      fill: white;
+    }
+
+    /* Continue Button */
+    .continue-btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(to right, #8b5cf6, #ec4899);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0.5;
+      pointer-events: none;
+      animation: fadeInUp 0.6s ease-out 1.2s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn.enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .continue-btn.enabled:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.3), 0 8px 10px -6px rgba(236, 72, 153, 0.3);
+    }
+
+    .continue-btn.enabled:active {
+      transform: scale(0.98);
+    }
+
+    .continue-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .continue-btn.enabled:hover::before {
+      left: 100%;
+    }
+
+    .continue-btn span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+    }
+
+    .continue-btn svg {
+      width: 16px;
+      height: 18px;
+      fill: white;
+      transition: transform 0.3s ease;
+    }
+
+    .continue-btn.enabled:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+      animation: particleFade 1s ease-out forwards;
+    }
+
+    @keyframes particleFade {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0);
+      }
+    }
+
+    /* Ripple effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--card-color);
+      opacity: 0.3;
+      transform: scale(0);
+      animation: rippleEffect 0.6s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes rippleEffect {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Success Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      max-width: 320px;
+      margin: 16px;
+      transform: scale(0.8) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .modal-overlay.show .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s both;
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .modal-icon svg {
+      width: 40px;
+      height: 40px;
+      fill: white;
+    }
+
+    .modal h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      color: #4b5563;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .modal-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(to right, #8b5cf6, #ec4899);
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 300;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <span class="brand-name">The Intellectual Lead</span>
+        </div>
+        <span class="step-indicator">Step 1/3</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-segment active"></div>
+        <div class="progress-segment"></div>
+        <div class="progress-segment"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero">
+      <div class="app-icon-wrapper">
+        <div class="app-icon">
+          <svg viewBox="0 0 24 24"><path d="M7.5 5.6L10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.996.996 0 00-1.41 0L1.29 18.96a.996.996 0 000 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05a.996.996 0 000-1.41l-2.33-2.35z"/></svg>
+        </div>
+      </div>
+      <h1 class="title">Choose Your<br>Superpowers!</h1>
+      <p class="subtitle">Select your intellectual power-ups to unlock<br>your potential</p>
+      <div class="badge" id="badge">
+        <svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <span id="badge-text">Pick at least 2 talents</span>
+      </div>
+    </section>
+
+    <section class="cards">
+      <!-- Critical Reasoning -->
+      <div class="card" data-id="1" style="--card-color: #9333ea;">
+        <div class="card-content">
+          <div class="card-icon" style="background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+          </div>
+          <div class="card-text">
+            <h3>Critical Reasoning</h3>
+            <p>Break down complex arguments and spot logical fallacies like a pro detective</p>
+          </div>
+        </div>
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+      </div>
+
+      <!-- Creative Synthesis -->
+      <div class="card" data-id="2" style="--card-color: #db2777;">
+        <div class="card-content">
+          <div class="card-icon" style="background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="card-text">
+            <h3>Creative Synthesis</h3>
+            <p>Connect unexpected dots and generate innovative solutions from diverse ideas</p>
+          </div>
+        </div>
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+      </div>
+
+      <!-- Strategic Thinking -->
+      <div class="card" data-id="3" style="--card-color: #2563eb;">
+        <div class="card-content">
+          <div class="card-icon" style="background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          </div>
+          <div class="card-text">
+            <h3>Strategic Thinking</h3>
+            <p>Plan ahead, anticipate outcomes, and master long-term decision making</p>
+          </div>
+        </div>
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+      </div>
+
+      <!-- Data Analysis -->
+      <div class="card" data-id="4" style="--card-color: #16a34a;">
+        <div class="card-content">
+          <div class="card-icon" style="background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);">
+            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+          </div>
+          <div class="card-text">
+            <h3>Data Analysis</h3>
+            <p>Transform raw information into actionable insights with pattern recognition</p>
+          </div>
+        </div>
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+      </div>
+
+      <!-- Clear Communication -->
+      <div class="card" data-id="5" style="--card-color: #ea580c;">
+        <div class="card-content">
+          <div class="card-icon" style="background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          </div>
+          <div class="card-text">
+            <h3>Clear Communication</h3>
+            <p>Express complex ideas simply and persuasively to any audience</p>
+          </div>
+        </div>
+        <div class="checkmark">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <button class="continue-btn" id="continueBtn">
+      <span>Continue to Adventure Mode</span>
+      <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+    </button>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+      <h2>Superpowers Activated!</h2>
+      <p>You've unlocked your intellectual abilities. Get ready for the adventure ahead!</p>
+      <button class="modal-btn" onclick="closeModal()">Let's Go!</button>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const continueBtn = document.getElementById('continueBtn');
+    const badge = document.getElementById('badge');
+    const badgeText = document.getElementById('badge-text');
+    const modal = document.getElementById('modal');
+    let selectedCount = 0;
+
+    // Create particle effect
+    function createParticles(x, y, color) {
+      const particleCount = 8;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.borderRadius = '50%';
+        particle.style.background = color;
+        
+        const angle = (i / particleCount) * Math.PI * 2;
+        const velocity = 50 + Math.random() * 30;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+        
+        particle.style.animation = 'none';
+        particle.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+        ], {
+          duration: 600,
+          easing: 'ease-out'
+        });
+        
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 600);
+      }
+    }
+
+    // Create ripple effect
+    function createRipple(card, e) {
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      card.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    // Create confetti
+    function createConfetti() {
+      const colors = ['#8b5cf6', '#ec4899', '#22c55e', '#fbbf24', '#60a5fa'];
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * window.innerWidth + 'px';
+          confetti.style.top = '-10px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          confetti.style.width = (5 + Math.random() * 10) + 'px';
+          confetti.style.height = (5 + Math.random() * 10) + 'px';
+          
+          const duration = 2000 + Math.random() * 2000;
+          const tx = (Math.random() - 0.5) * 200;
+          
+          confetti.animate([
+            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+            { transform: `translateY(${window.innerHeight + 100}px) translateX(${tx}px) rotate(${360 + Math.random() * 360}deg)`, opacity: 0.5 }
+          ], {
+            duration: duration,
+            easing: 'ease-in'
+          });
+          
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), duration);
+        }, i * 30);
+      }
+    }
+
+    // Update UI based on selection count
+    function updateUI() {
+      if (selectedCount >= 2) {
+        continueBtn.classList.add('enabled');
+        badge.classList.add('complete');
+        badgeText.textContent = `${selectedCount} talents selected!`;
+        badge.querySelector('svg').setAttribute('fill', '#22c55e');
+      } else {
+        continueBtn.classList.remove('enabled');
+        badge.classList.remove('complete');
+        badgeText.textContent = selectedCount === 0 
+          ? 'Pick at least 2 talents' 
+          : `Pick ${2 - selectedCount} more talent${2 - selectedCount > 1 ? 's' : ''}`;
+        badge.querySelector('svg').setAttribute('fill', '#fbbf24');
+      }
+    }
+
+    // Card click handler
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        createRipple(card, e);
+        
+        const isSelected = card.classList.toggle('selected');
+        selectedCount += isSelected ? 1 : -1;
+        
+        if (isSelected) {
+          const color = getComputedStyle(card).getPropertyValue('--card-color');
+          const rect = card.getBoundingClientRect();
+          createParticles(rect.right - 24, rect.top + 24, color);
+        }
+        
+        updateUI();
+        
+        // Haptic-like visual feedback
+        card.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+          card.style.transform = '';
+        }, 100);
+      });
+    });
+
+    // Continue button click
+    continueBtn.addEventListener('click', () => {
+      if (selectedCount >= 2) {
+        createConfetti();
+        setTimeout(() => {
+          modal.classList.add('show');
+        }, 500);
+      }
+    });
+
+    // Close modal
+    function closeModal() {
+      modal.classList.remove('show');
+    }
+
+    // Close modal on overlay click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
